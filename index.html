@@ -10,35 +10,108 @@
 </head>
 <body>
     <div id="scrapbook">
-        <h1>My Friends (:</h1>
-        <p>A scrapbook of my favorite people.</p>
 
-        <div class="friends">
-            <div class="polaroid" data-friend="0">
-                <div class="photo"></div>
-                <h2>Friend 1</h2>
-            </div>
+        <!-- homepage -->
+        <div id="homepage">
 
-            <div class="polaroid" data-friend="1">
-                <div class="photo"></div>
-                <h2>Friend 2</h2>
-            </div>
+            <h1>My Friends (:</h1>
+            <p>A scrapbook of my favorite people.</p>
 
-            <div class="polaroid" data-friend="2">
-                <div class="photo"></div>
-                <h2>Friend 3</h2>
-            </div>
+            <div class="friends">
+                <div class="polaroid" data-friend="0">
+                    <div class="photo"></div>
+                    <h2>Friend 1</h2>
+                </div>
 
-            <div class="polaroid" data-friend="3">
-                <div class="photo"></div>
-                <h2>Friend 4</h2>
-            </div>
+                <div class="polaroid" data-friend="1">
+                    <div class="photo"></div>
+                    <h2>Friend 2</h2>
+                </div>
 
-            <div class="polaroid" data-friend="4">
-                <div class="photo"></div>
-                <h2>Friend 5</h2>
+                <div class="polaroid" data-friend="2">
+                    <div class="photo"></div>
+                    <h2>Friend 3</h2>
+                </div>
+
+                <div class="polaroid" data-friend="3">
+                    <div class="photo"></div>
+                    <h2>Friend 4</h2>
+                </div>
+
+                <div class="polaroid" data-friend="4">
+                    <div class="photo"></div>
+                    <h2>Friend 5</h2>
+                </div>
             </div>
         </div>
+
+        <!-- individual friend page -->
+        <div id="friendPage">
+            <button id="backButton">Back to scrapbook</button>
+
+            <h1 id="friendName"></h1>
+
+            <div class="friendContent scrapbookPage" id="aboutPage">
+                <div class="friendPortrait">
+                    <div id="friendPhoto"></div>
+                    <h2 id="friendNickname"></h2>
+                </div>
+
+                <div class="friendAbout">
+                    <h2>About Me</h2>
+                    <p id="friendIntroduction"></p>
+
+                    <h2>Hobbies</h2>
+                    <p id="friendHobbies"></p>
+                </div>
+            </div>
+
+            <!-- Favorite things -->
+            <div id="favoritesPage" class="scrapbookPage">
+                <h2>Favorite Things</h2>
+
+                <h3>Favorite Food</h3>
+                <p id="favoriteFood"></p>
+
+                <h3>Favorite Color</h3>
+                <p id="favoriteColor"></p>
+
+                <h3>Favorite Artist</h3>
+                <p id="favoriteArtist"></p>
+            </div>
+
+            <!-- our story -->
+            <div id="storyPage" class="scrapbookPage">
+                <h2>our story</h2>
+                <p id="friendStory"></p>
+            </div>
+
+            <!-- Memories -->
+            <div  id="memoriesPage" class="scrapbookPage">
+                <h2>Our memories</h2>
+            </div>
+
+             <!-- Inside Jokes -->
+            <div id="jokesPage" class="scrapbookPage">
+                <h2>Inside Jokes</h2>
+            </div>
+
+              <!-- Letter -->
+            <div id="letterPage" class="scrapbookPage">
+                <h2>A letter for you</h2>
+                <p id="friendLetter"></p>
+            </div>
+
+            <!-- page navigation -->
+            <div class="pageNavigation">
+                <button id="prevButton">← Previous</button>
+
+                <span id="pageCounter">1 / 6</span>
+
+                <button id="nextButton">Next →</button>
+            </div>
+        </div>
+
     </div>
 
     <script src="script.js"></script>

@@ -47,6 +47,36 @@ h1 {
     margin: 40px auto;
 }
 
+#friendPage h2 {
+    font-family: "Caveat", cursive;
+    font-size: 32px;
+    color: #77564a;
+    margin: 10px 0;
+}
+
+#friendPage h3{
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    color: #77564a;
+    margin: 10px 0;
+}
+
+#backButton {
+    padding: 10px 20px;
+    background: #fff8e8;
+    border: 1px solid  #bca58e;
+    border-radius: 5px;
+
+    font-family: "Caveat", cursive;
+    font-size: 22px;
+    
+    cursor: pointer;
+}
+
+#backButton:hover {
+    background: #ead9bd;
+}
+
 /*polaroaroid styling */
 .polaroid {
     width: 180px;
@@ -137,4 +167,84 @@ h1 {
 
     background: #dfc18b99;
     transform: translateX(-50%) rotate(-5deg);
+}
+
+#friendPage {
+    display: none;
+}
+
+/* individiual scrapbook pages */
+.scrapbookPage {
+    display: none;
+    height: 400px;
+    padding: 20px;
+    margin-top: 20px;
+    overflow-y: auto;
+}
+
+/* about me layout */
+.friendContent {
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.friendPortrait {
+    width: 250px;
+    padding: 15px;
+    background: white;
+    box-shadow: 3px 5px 8px #00000030;
+    transform: rotate(-5deg);
+}
+#friendPhoto {
+    width: 100%;
+    height: 250px;
+    background: #b3cadf;
+}
+
+.friendAbout {
+    width: 350px;
+    text-align: left;
+}
+
+/* page navigation */
+.pageNavigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+}
+
+.pageNavigation button {
+    padding: 10px 20px;
+    background: #fff8e8;
+    border: 1px solid #bca58e;
+    border-radius: 5px;
+
+    font-family: "Caveat", cursive;
+    font-size: 22px;
+
+    cursor: pointer;
+
+    min-width: 140px;
+}
+
+.pageNavigation button:hover {
+    background: #ead9bd;
+}
+
+#pageCounter {
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    color: #77564a;
+}
+
+.pageNavigation button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.pageNavigation button:disabled:hover {
+    background: #fff8e8;
 }
