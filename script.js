@@ -98,6 +98,11 @@ const friendLetter = document.getElementById("friendLetter");
 
 //memory gall
 const memoryGallery = document.getElementById("memoryGallery");
+//memory overlay
+const memoryOverlay = document.getElementById("memoryOverlay");
+const expandedPhoto = document.getElementById("expandedPhoto");
+const expandedCaption = document.getElementById("expandedCaption");
+const closeMemory = document.getElementById("closeMemory");
 
 //jokes
 const jokesContainer = document.getElementById("jokesContainer");
@@ -173,6 +178,13 @@ function showMemories(friend) {
         card.appendChild(caption);
 
         memoryGallery.appendChild(card);
+
+        card.addEventListener("click", function() {
+            expandedPhoto.style.backgroundColor = friend.color;
+            expandedCaption.textContent = memory;
+
+            memoryOverlay.style.display = "flex";
+        });
     });
 }
 
@@ -209,7 +221,16 @@ polaroids.forEach(function(polaroid) {
         friendName.textContent = friend.name;
         friendNickname.textContent = friend.nickname;
         friendIntroduction.textContent = friend.introduction;
-        friendHobbies.textContent = friend.hobbies.join(", ");
+        
+        friendHobbies.innerHTML = "";
+
+        friend.hobbies.forEach(function(hobby) {
+            const tag = document.createElement("span");
+            tag.classList.add("hobbyTag");
+            tag.textContent = hobby;
+
+            friendHobbies.appendChild(tag);
+        });
 
         //display favorite things
         favoriteFood.textContent = friend.favoriteFood;
@@ -277,3 +298,21 @@ envelope.addEventListener("click", function() {
         letterHint.textContent = "Click the envelope to open it!"
     }
 })
+
+//mclose memory
+closeMemory.addEventListener("click", function() {
+    memoryOverlay.style.display = "none";
+});
+
+memoryOverlay.addEventListener("click", function(event) {
+    if(event.target === memoryOverlay) {
+        memoryOverlay.style.display = "none";
+    }
+});
+
+//close using escape aswell
+document.addEventListener("keydown", function(event) {
+    if(event.key === "Escape") {
+        memoryOverlay.style.display = "none";
+    }
+});

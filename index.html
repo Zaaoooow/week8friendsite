@@ -62,28 +62,44 @@
                     <p id="friendIntroduction"></p>
 
                     <h2>Hobbies</h2>
-                    <p id="friendHobbies"></p>
+                    <div id="friendHobbies"></div>
                 </div>
             </div>
 
             <!-- Favorite things -->
             <div id="favoritesPage" class="scrapbookPage">
                 <h2>Favorite Things</h2>
+                
+                <div class="favoriteCards">
+                    <div class="favoriteCard">
+                        <div class="favoriteImage"></div>
+                        <h3>Favorite Food</h3>
+                        <p id="favoriteFood"></p>
+                    </div>
 
-                <h3>Favorite Food</h3>
-                <p id="favoriteFood"></p>
+                    <div class="favoriteCard">
+                        <div class="favoriteImage"></div>
+                        <h3>Favorite Color</h3>
+                        <p id="favoriteColor"></p>
+                    </div>
 
-                <h3>Favorite Color</h3>
-                <p id="favoriteColor"></p>
+                    <div class="favoriteCard">
+                        <div class="favoriteImage"></div>
+                        <h3>Favorite Artist</h3>
+                        <p id="favoriteArtist"></p>
+                    </div>
 
-                <h3>Favorite Artist</h3>
-                <p id="favoriteArtist"></p>
+                </div>
+
             </div>
 
             <!-- our story -->
             <div id="storyPage" class="scrapbookPage">
                 <h2>our story</h2>
-                <p id="friendStory"></p>
+                <div class="storyPaper">
+                    <h3>How we first met...</h3>
+                    <p id="friendStory"></p>
+                </div>
             </div>
 
             <!-- Memories -->
@@ -127,7 +143,13 @@
         </div>
 
     </div>
-
+    <div id="memoryOverlay">
+        <div id="expandedMemory">
+            <button id="closeMemory">x</button>
+            <div id="expandedPhoto"></div>
+            <p id="expandedCaption"></p>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>

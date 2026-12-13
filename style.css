@@ -182,6 +182,8 @@ h1 {
     background: white;
     box-shadow: 3px 5px 8px #00000030;
     transform: rotate(-5deg);
+
+    position: relative;
 }
 #friendPhoto {
     width: 100%;
@@ -253,6 +255,9 @@ h1 {
     background: white;
     box-shadow: 3px 5px 8px #00000030;
     transform: rotate(-4deg);
+
+    cursor: pointer;
+    transition: transform 0.25s ease;
 }
 
 .memoryPhoto {
@@ -268,6 +273,10 @@ h1 {
 
 .memoryCard:nth-child(even) {
     transform: rotate(4deg);
+}
+
+.memoryCard:hover {
+    transform: rotate(0deg) scale(1.1);
 }
 
 /* inside jokes*/
@@ -456,4 +465,191 @@ h1 {
 .flipPrevious {
     transform-origin: right center;
     animation: flipPrevious 0.5s ease;
+}
+
+/* favoritye things */
+.favoriteCards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.favoriteCard {
+    width: 200px;
+    padding: 15px;
+
+    background: #fff8e8;
+    box-shadow: 3px 5px 8px #00000025;
+
+    transform: rotate(-4deg);
+    transition: transform 0.25s ease;
+}
+
+.favoriteImage {
+    width: 100%;
+    height: 130px;
+    background: var(--buttonHover);
+}
+
+.favoriteCard p {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+.favoriteCard:nth-child(even) {
+    transform: rotate(4deg);
+}
+
+.favoriteCard:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+/* story journal */
+.storyPaper {
+    position: relative;
+    width: 85%;
+    min-height: 240px;
+    margin: 30px auto;
+    padding: 20px 30px 20px 50px;
+
+    background: #fffdf4;
+    box-shadow: 3px 5px 8px #00000025;
+
+    background-image: repeating-linear-gradient(
+        transparent 0px,
+        transparent 31px,
+        #c6d6e3 31px,
+        #c6d6e3 32px
+        );
+
+    transform: rotate(-2deg);
+    text-align: left;
+}
+
+.storyPaper p {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    line-height: 32px;
+}
+
+.storyPaper::before {
+    content: "";
+    position: absolute;
+
+    width: 90px;
+    height: 25px;
+
+    top: -12px;
+    left: 50%;
+
+    background: #dfc18b99;
+    transform: translateX(-50%) rotate(5deg);
+}
+
+.storyPaper::after {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 35px;
+
+    width: 1px;
+    background: #dca4a4;
+}
+
+/*hobby tags*/
+#friendHobbies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hobbyTag {
+    background: var(--buttonColor);
+    padding: 8px 15px;
+    
+    border: 1px solid #bca58e;
+    border-radius: 8px;
+
+    font-family: "Caveat", cursive;
+    font-size: 22px;
+
+    transition: transform 0.25s ease;
+}
+
+.hobbyTag:hover {
+    transform: rotate(-5deg) scale(1.1);
+}
+
+#friendIntroduction {
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+.friendPortrait::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 30px;
+
+    top: -15px;
+    left: 50%;
+
+    background: #dfc18b99;
+    transform: translateX(-50%) rotate(5deg);
+} 
+
+/*memory overlay*/
+#memoryOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: #00000090;
+
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#expandedMemory {
+    position: relative;
+    width: 420px;
+    max-width: 90%;
+    padding: 20px;
+
+    background: white;
+    box-shadow: 5px 8px 20px #00000040;
+    text-align: center;
+}
+
+#expandedPhoto {
+    width: 100%;
+    height: 320px;
+}
+
+#expandedCaption {
+    font-family: "Caveat", cursive;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+#closeMemory {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+    background: #fffdf4;
+
+    font-size: 24px;
+    cursor: pointer;
 }
