@@ -884,7 +884,7 @@ h1 {
 .memoryCard:focus-visible {
     outline: 3px dashed #77564a;
     outline-offset: 5px;
-    transform: rotate(0deg) scale (1.05);
+    transform: rotate(0deg) scale(1.05);
 }
 
 #envelope:focus-visible {
@@ -895,4 +895,110 @@ h1 {
 button:focus-visible {
     outline: 3px dashed #77564a;
     outline-offset: 4px;
+}
+
+/*aniamtione the overlay */
+@keyframes overlayFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes memoryPop {
+    from {
+        transform: scale(0.8) rotate(-5deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+#memoryOverlay {
+    animation: overlayFade 0.25s ease;
+}
+
+#expandedMemory {
+    animation: memoryPop 0.35s ease;
+}
+
+@keyframes polaroidAppear {
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.polaroid {
+    animation: polaroidAppear 0.6s ease backwards;
+}
+
+.polaroid:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.polaroid:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.polaroid:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.polaroid:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+@keyframes scrapbookOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#friendPage {
+    animation: scrapbookOpen 0.4s ease;
+}
+
+button {
+    transition: transform 0.15s ease,
+                background 0.25s ease;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        animation-delay: 0ms !important;
+    }
+}
+
+.photo,
+#friendPhoto,
+.memoryPhoto,
+#expandedPhoto,
+.favoriteImage {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#expandedPhoto {
+    background-size: contain;
 }

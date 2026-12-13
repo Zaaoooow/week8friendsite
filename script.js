@@ -9,11 +9,20 @@ const friends = [
         favoriteFood: "Noodles",
         favoriteColor: "Blue",
         favoriteArtist: "Cortis",
+        foodImage: "assets/miah_food.png",
+        artistImage: "assets/miah_artist.png",
+        colorHex: "#0000ff",
         story: "We met in middle school through a dance club but we started becoming really good friend's towards the start end of my freshmen year in highschool",
-        memories: ["My favorite memory"],
+        memories: [
+            {
+                caption: "My favorite memory",
+                image: "assets/miah_memory1.png"
+            }
+        ],
         insideJokes: [""],
         letter: "Dear Miah, you're my favorite friend and someone I trust the most, I love hanging out with you and you have such a peaceful and quiet energy which I love about you.",
-        decorations: ["♫"]
+        decorations: ["♫"],
+        portrait: "assets/miah.jpg"
     },
     {
         name: "Andrew Vang",
@@ -24,11 +33,24 @@ const friends = [
         favoriteFood: "Hmong Food",
         favoriteColor: "Red",
         favoriteArtist: "Kpop",
+        foodImage: "assets/andrew_food.png",
+        artistImage: "assets/andrew_artist.png",
+        colorHex: "#ff0000",
         story: "We met after I moved into the city through the first friend I met here, and we met while biking to walmart..",
-        memories: ["Countless Bike Rides", "Eating"],
+        memories: [
+            {
+                caption: "Countless Bike Rides",
+                image: "assets/andrew_memory1.png"
+            },
+            {
+                caption: "Eating",
+                image: "assets/andrew_memory2.png"
+            }
+        ],
         insideJokes: ["Homeless Man"],
         letter: "Dear Andrew, Thank you for being an amazing friend these past few years, I'm glad we met and you're the way you are, dont ever stop being yourself and keep doing your.",
-        decorations: ["⚡"]
+        decorations: ["⚡"],
+        portrait: "assets/andrew.jpg"
     },
     {
         name: "Wynn Hoang",
@@ -39,11 +61,20 @@ const friends = [
         favoriteFood: "Viet Food",
         favoriteColor: "Black",
         favoriteArtist: "Anything",
+        foodImage: "assets/wynn_food.png",
+        artistImage: "assets/wynn_artist.png",
+        colorHex: "#000000",
         story: "We met through Andrew because Andrew knows everyone since he socializes alot, but we got closer when he got his first fixed gear bike.",
-        memories: ["Going to parties"],
+        memories: [
+            {
+                caption: "Going to parties",
+                image: "assets/wynn_memory1.png"
+            }
+        ],
         insideJokes: ["Costco Membership"],
         letter: "Dear wynn, Thank you for being an amazing friend, you're graduating this year so goodluck on your college life.",
-        decorations: []
+        decorations: [],
+        portrait: "assets/wynn.jpg"
     },
     {
         name: "Abby Ta-Saevang",
@@ -54,11 +85,24 @@ const friends = [
         favoriteFood: "Viet/Chinese Food",
         favoriteColor: "Pink",
         favoriteArtist: "LNGSHOT",
+        foodImage: "assets/abby_food.png",
+        artistImage: "assets/abby_artist.png",
+        colorHex: "#ffc0cb",
         story: "We met on a halloween because I was originally going out with friends to trick or treat but then we all met up and I was able to meet new people.",
-        memories: ["Hangouts", "Cookouts"],
+        memories: [
+            {
+                caption: "Hangouts",
+                image: "assets/abby_memory1.png"
+            },
+            {
+                caption: "Cookouts",
+                image: "assets/abby_memory2.png"
+            }
+        ],
         insideJokes: ["No Showers"],
         letter: "Dear Abby, thank you for being an amazing friend and your mom for making good food.",
-        decorations: ["✿"]
+        decorations: ["✿"],
+        portrait: "assets/abby.jpg"
     },
     {
         name: "Preston Cheah",
@@ -69,11 +113,24 @@ const friends = [
         favoriteFood: "Noodles",
         favoriteColor: "Yellow",
         favoriteArtist: "Keshi",
+        foodImage: "assets/preston_food.png",
+        artistImage: "assets/preston_artist.png",
+        colorHex: "#ffff00",
         story: "We met through a friend, and we just became closer over tech related stuff, he also got me into hackclub and my first program Terra, which i love.",
-        memories: ["Haven", "UC Berkeley Trip"],
+        memories: [
+            {
+                caption: "Haven",
+                image: "assets/preston_memory1.png"
+            },
+            {
+                caption: "UC Berkeley Trip",
+                image: "assets/preston_memory2.png"
+            }
+        ],
         insideJokes: ["Vegan"],
         letter: "Dear Preston, thank you for being an amazing friend, thank you for getting me into Terra or else I would have been a lazy bum all year.",
-        decorations: []
+        decorations: [],
+        portrait: "assets/preston.jpg"
     }
 ];
 
@@ -100,6 +157,9 @@ const favoriteFood = document.getElementById("favoriteFood");
 const favoriteColor = document.getElementById("favoriteColor");
 const favoriteArtist = document.getElementById("favoriteArtist");
 
+//images
+const favoriteImages = document.querySelectorAll(".favoriteImage");
+
 //select story and letter
 const friendStory = document.getElementById("friendStory");
 const friendLetter = document.getElementById("friendLetter");
@@ -122,6 +182,8 @@ const letterHint = document.getElementById("letterHint");
 //keep track of current friend /page
 let currentFriend = 0;
 let currentPage = 0;
+
+let selectedMemory = null;
 
 //select all scrapbook pages
 const pages = [
@@ -188,9 +250,10 @@ function showMemories(friend) {
         const photo = document.createElement("div");
         photo.classList.add("memoryPhoto");
         photo.style.backgroundColor = friend.color;
+        photo.style.backgroundImage = `url("${memory.image}")`;
 
         const caption = document.createElement("p");
-        caption.textContent = memory;
+        caption.textContent = memory.caption;
 
         card.appendChild(photo);
         card.appendChild(caption);
@@ -198,10 +261,13 @@ function showMemories(friend) {
         memoryGallery.appendChild(card);
 
         card.addEventListener("click", function() {
+            selectedMemory = card;
             expandedPhoto.style.backgroundColor = friend.color;
-            expandedCaption.textContent = memory;
+            expandedPhoto.style.backgroundImage = `url("${memory.image}")`;
+            expandedCaption.textContent = memory.caption;
 
             memoryOverlay.style.display = "flex";
+            closeMemory.focus();
         });
     });
 }
@@ -240,6 +306,7 @@ polaroids.forEach(function(polaroid) {
 
     polaroid.querySelector("h2").textContent = friend.name;
     polaroid.querySelector(".photo").style.backgroundColor = friend.color;
+    polaroid.querySelector(".photo").style.backgroundImage =  `url("${friend.portrait}")`;
     polaroid.addEventListener("click", function() {
         
         currentFriend = friendIndex;
@@ -270,6 +337,9 @@ polaroids.forEach(function(polaroid) {
             friendDecorations.appendChild(symbol);
         });
         //display favorite things
+        favoriteImages[0].style.backgroundImage = `url("${friend.foodImage}")`;
+        favoriteImages[1].style.backgroundColor = friend.colorHex;
+        favoriteImages[2].style.backgroundImage = `url("${friend.artistImage}")`;
         favoriteFood.textContent = friend.favoriteFood;
         favoriteColor.textContent = friend.favoriteColor;
         favoriteArtist.textContent = friend.favoriteArtist;
@@ -285,18 +355,17 @@ polaroids.forEach(function(polaroid) {
         envelope.classList.remove("open");
         letterHint.textContent = "Click the envelope to open it!"
 
-        console.log(friend.favoriteFood);
-        console.log(friend.favoriteColor);
-        console.log(friend.favoriteArtist);
-
         //change placeholder photo color
         friendPhoto.style.backgroundColor = friend.color;
+        friendPhoto.style.backgroundImage =  `url("${friend.portrait}") `;
         document.documentElement.style.setProperty("--themeColor", friend.color);
 
         //switch pages
         homepage.style.display = "none";
         friendPage.style.display = "block";
         showPage();
+
+        backButton.focus();
     });
 });
 
@@ -306,6 +375,7 @@ backButton.addEventListener("click", function() {
     homepage.style.display = "block";
 
     document.documentElement.style.setProperty("--themeColor", "#fdf5e3");
+    polaroids[currentFriend].focus();
 });
 
 //next page
@@ -325,7 +395,7 @@ prevButton.addEventListener("click", function(){
 });
 
 envelope.tabIndex = 0;
-envelope.setAttribute("roke", "button");
+envelope.setAttribute("role", "button");
 
 envelope.addEventListener("keydown", function(event) {
     if(event.key === "Enter" || event.key === " ") {
@@ -347,13 +417,19 @@ envelope.addEventListener("click", function() {
 })
 
 //mclose memory
-closeMemory.addEventListener("click", function() {
+function hideMemory(){
     memoryOverlay.style.display = "none";
+    if(selectedMemory !== null) {
+        selectedMemory.focus();
+    }
+}
+closeMemory.addEventListener("click", function() {
+    hideMemory();
 });
 
 memoryOverlay.addEventListener("click", function(event) {
     if(event.target === memoryOverlay) {
-        memoryOverlay.style.display = "none";
+        hideMemory();
     }
 });
 
@@ -361,7 +437,7 @@ memoryOverlay.addEventListener("click", function(event) {
 document.addEventListener("keydown", function(event) {
     if(event.key === "Escape") {
         if(memoryOverlay.style.display === "flex") {
-            memoryOverlay.style.display = "none";
+            hideMemory();
         }
         else if(friendPage.style.display === "block") {
             backButton.click();
