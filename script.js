@@ -12,7 +12,8 @@ const friends = [
         story: "We met in middle school through a dance club but we started becoming really good friend's towards the start end of my freshmen year in highschool",
         memories: ["My favorite memory"],
         insideJokes: [""],
-        letter: "Dear Miah, you're my favorite friend and someone I trust the most, I love hanging out with you and you have such a peaceful and quiet energy which I love about you."
+        letter: "Dear Miah, you're my favorite friend and someone I trust the most, I love hanging out with you and you have such a peaceful and quiet energy which I love about you.",
+        decorations: ["♫"]
     },
     {
         name: "Andrew Vang",
@@ -26,7 +27,8 @@ const friends = [
         story: "We met after I moved into the city through the first friend I met here, and we met while biking to walmart..",
         memories: ["Countless Bike Rides", "Eating"],
         insideJokes: ["Homeless Man"],
-        letter: "Dear Andrew, Thank you for being an amazing friend these past few years, I'm glad we met and you're the way you are, dont ever stop being yourself and keep doing your."
+        letter: "Dear Andrew, Thank you for being an amazing friend these past few years, I'm glad we met and you're the way you are, dont ever stop being yourself and keep doing your.",
+        decorations: ["⚡"]
     },
     {
         name: "Wynn Hoang",
@@ -40,7 +42,8 @@ const friends = [
         story: "We met through Andrew because Andrew knows everyone since he socializes alot, but we got closer when he got his first fixed gear bike.",
         memories: ["Going to parties"],
         insideJokes: ["Costco Membership"],
-        letter: "Dear wynn, Thank you for being an amazing friend, you're graduating this year so goodluck on your college life."
+        letter: "Dear wynn, Thank you for being an amazing friend, you're graduating this year so goodluck on your college life.",
+        decorations: []
     },
     {
         name: "Abby Ta-Saevang",
@@ -54,7 +57,8 @@ const friends = [
         story: "We met on a halloween because I was originally going out with friends to trick or treat but then we all met up and I was able to meet new people.",
         memories: ["Hangouts", "Cookouts"],
         insideJokes: ["No Showers"],
-        letter: "Dear Abby, thank you for being an amazing friend and your mom for making good food."
+        letter: "Dear Abby, thank you for being an amazing friend and your mom for making good food.",
+        decorations: ["✿"]
     },
     {
         name: "Preston Cheah",
@@ -68,7 +72,8 @@ const friends = [
         story: "We met through a friend, and we just became closer over tech related stuff, he also got me into hackclub and my first program Terra, which i love.",
         memories: ["Haven", "UC Berkeley Trip"],
         insideJokes: ["Vegan"],
-        letter: "Dear Preston, thank you for being an amazing friend, thank you for getting me into Terra or else I would have been a lazy bum all year."
+        letter: "Dear Preston, thank you for being an amazing friend, thank you for getting me into Terra or else I would have been a lazy bum all year.",
+        decorations: []
     }
 ];
 
@@ -86,6 +91,9 @@ const friendNickname = document.getElementById("friendNickname");
 const friendPhoto = document.getElementById("friendPhoto");
 const friendIntroduction = document.getElementById("friendIntroduction");
 const friendHobbies = document.getElementById("friendHobbies");
+
+//friend decorations
+const friendDecorations = document.getElementById("friendDecorations");
 
 //select favirute tghungs
 const favoriteFood = document.getElementById("favoriteFood");
@@ -167,6 +175,16 @@ function showMemories(friend) {
         const card = document.createElement("div");
         card.classList.add("memoryCard");
 
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+
+        card.addEventListener("keydown", function(event) {
+            if(event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                card.click();
+            }
+        });
+
         const photo = document.createElement("div");
         photo.classList.add("memoryPhoto");
         photo.style.backgroundColor = friend.color;
@@ -210,6 +228,16 @@ polaroids.forEach(function(polaroid) {
     const friendIndex = Number(polaroid.dataset.friend);
     const friend = friends[friendIndex];
 
+    polaroid.tabIndex = 0;
+    polaroid.setAttribute("role", "button");
+
+    polaroid.addEventListener("keydown", function(event) {
+        if(event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            polaroid.click();
+        }
+    });
+
     polaroid.querySelector("h2").textContent = friend.name;
     polaroid.querySelector(".photo").style.backgroundColor = friend.color;
     polaroid.addEventListener("click", function() {
@@ -231,7 +259,16 @@ polaroids.forEach(function(polaroid) {
 
             friendHobbies.appendChild(tag);
         });
+        //friend decorations
+        friendDecorations.innerHTML = "";
 
+        friend.decorations.forEach(function(decoration) {
+            const symbol = document.createElement("span");
+            symbol.classList.add("decoration");
+            symbol.textContent = decoration;
+
+            friendDecorations.appendChild(symbol);
+        });
         //display favorite things
         favoriteFood.textContent = friend.favoriteFood;
         favoriteColor.textContent = friend.favoriteColor;
@@ -287,6 +324,16 @@ prevButton.addEventListener("click", function(){
     }
 });
 
+envelope.tabIndex = 0;
+envelope.setAttribute("roke", "button");
+
+envelope.addEventListener("keydown", function(event) {
+    if(event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        envelope.click();
+    }
+})
+
 //envelope func
 envelope.addEventListener("click", function() {
     envelope.classList.toggle("open");
@@ -313,6 +360,30 @@ memoryOverlay.addEventListener("click", function(event) {
 //close using escape aswell
 document.addEventListener("keydown", function(event) {
     if(event.key === "Escape") {
-        memoryOverlay.style.display = "none";
+        if(memoryOverlay.style.display === "flex") {
+            memoryOverlay.style.display = "none";
+        }
+        else if(friendPage.style.display === "block") {
+            backButton.click();
+        }
+        return;
+    }
+    
+    if(friendPage.style.display !== "block") {
+        return;
+    }
+
+    if(memoryOverlay.style.display === "flex") {
+        return;
+    }
+
+    if(event.key === "ArrowRight") {
+        event.preventDefault();
+        nextButton.click();
+    }
+
+    if(event.key === "ArrowLeft") {
+        event.preventDefault();
+        prevButton.click();
     }
 });
