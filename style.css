@@ -248,3 +248,72 @@ h1 {
 .pageNavigation button:disabled:hover {
     background: #fff8e8;
 }
+
+/*memory gall*/
+#memoryGallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.memoryCard {
+    width: 180px;
+    padding: 10px;
+    background: white;
+    box-shadow: 3px 5px 8px #00000030;
+    transform: rotate(-4deg);
+}
+
+.memoryPhoto {
+    width: 100%;
+    height: 150px;
+}
+
+.memoryCard p {
+    font-family: "Caveat", cursive;
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.memoryCard:nth-child(even) {
+    transform: rotate(4deg);
+}
+
+/* inside jokes*/
+#jokesContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.stickyNote {
+    width: 180px;
+    min-height: 160px;
+    padding: 20px;
+
+    background: #fff2a6;
+    box-shadow: 3px 5px 8px #00000025;
+
+    font-family: "Caveat", cursive;
+    font-size: 28px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: rotate(-5deg);
+    transition: transform 025s ease;
+}
+
+.stickyNote:nth-child(even) {
+    background: #ffcbd5;
+    transform: rotate(5deg);
+}
+
+.stickyNote:hover {
+    transform: rotate(0deg) scale(1.1);
+}

@@ -1,74 +1,74 @@
 //friend information
 const friends = [
     {
-        name: "Friend 1",
-        nickname: "Nickname",
+        name: "Miah Shabir",
+        nickname: "No Nickname Yet",
         color: "#b3cadf",
-        introduction: "Something about my friend.",
+        introduction: "Miah is someone I like the most, we talk everyday and she's basically my bestfriend.",
         hobbies: ["Music", "Food"],
-        favoriteFood: "Noodles??",
+        favoriteFood: "Noodles",
         favoriteColor: "Blue",
         favoriteArtist: "Cortis",
-        story: "How we met.",
-        memories: [],
-        insideJokes: [],
-        letter: "A letter to my friend"
+        story: "We met in middle school through a dance club but we started becoming really good friend's towards the start end of my freshmen year in highschool",
+        memories: ["My favorite memory"],
+        insideJokes: [""],
+        letter: "Dear Miah, I can't tell you yet..."
     },
     {
-        name: "Friend 2",
-        nickname: "Nickname",
+        name: "Andrew Vang",
+        nickname: "Andrew",
         color: "#b6c8a5",
-        introduction: "Something about my friend.",
-        hobbies: ["na"],
-        favoriteFood: "Nna",
-        favoriteColor: "na",
-        favoriteArtist: "na",
-        story: "How we met.",
-        memories: [],
-        insideJokes: [],
-        letter: "A letter to my friend"
+        introduction: "Andrew is someone who is very social, weird, and uncensored, he is literally like a monkey.",
+        hobbies: ["Biking", "Gaming"],
+        favoriteFood: "Hmong Food",
+        favoriteColor: "Red",
+        favoriteArtist: "Kpop",
+        story: "We met after I moved into the city through the first friend I met here, and we met while biking to walmart..",
+        memories: ["Countless Bike Rides", "Eating"],
+        insideJokes: ["Homeless Man"],
+        letter: "Dear Andrew, Thank you for being an amazing friend these past few years, I'm glad we met and you're the way you are, dont ever stop being yourself and keep doing your."
     },
     {
-        name: "Friend 3",
-        nickname: "Nickname",
+        name: "Wynn Hoang",
+        nickname: "Wynn",
         color: "#e6b4ba",
-        introduction: "Something about my friend.",
-        hobbies: ["na"],
-        favoriteFood: "Nna",
-        favoriteColor: "na",
-        favoriteArtist: "na",
-        story: "How we met.",
-        memories: [],
-        insideJokes: [],
-        letter: "A letter to my friend"
+        introduction: "Wynn is someone who gets easily pissed, but when he isn't, he's fun to hangout with and talk to.",
+        hobbies: ["Biking","Eating","Fashion"],
+        favoriteFood: "Viet Food",
+        favoriteColor: "Black",
+        favoriteArtist: "Anything",
+        story: "We met through Andrew because Andrew knows everyone since he socializes alot, but we got closer when he got his first fixed gear bike.",
+        memories: ["Going to parties"],
+        insideJokes: ["Costco Membership"],
+        letter: "Dear wynn, Thank you for being an amazing friend, you're graduating this year so goodluck on your college life."
     },
     {
-        name: "Friend 4",
-        nickname: "Nickname",
+        name: "Abby Ta-Saevang",
+        nickname: "Abby",
         color: "#d0b9df",
-        introduction: "Something about my friend.",
-        hobbies: ["na"],
-        favoriteFood: "Nna",
-        favoriteColor: "na",
-        favoriteArtist: "na",
-        story: "How we met.",
-        memories: [],
-        insideJokes: [],
-        letter: "A letter to my friend"
+        introduction: "Abby is really short, she likes to eat and socialize. She also likes to chud at home and be lazy",
+        hobbies: ["Eating","Talking","Hangouts"],
+        favoriteFood: "Viet/Chinese Food",
+        favoriteColor: "Pink",
+        favoriteArtist: "LNGSHOT",
+        story: "We met on a halloween because I was originally going out with friends to trick or treat but then we all met up and I was able to meet new people.",
+        memories: ["Hangouts", "Cookouts"],
+        insideJokes: ["No Showers"],
+        letter: "Dear Abby, thank you for being an amazing friend and your mom for making good food."
     },
     {
-        name: "Friend 5",
-        nickname: "Nickname",
+        name: "Preston Cheah",
+        nickname: "Preston",
         color: "#ecd29a",
-        introduction: "Something about my friend.",
-        hobbies: ["na"],
-        favoriteFood: "Nna",
-        favoriteColor: "na",
-        favoriteArtist: "na",
-        story: "How we met.",
-        memories: [],
-        insideJokes: [],
-        letter: "A letter to my friend"
+        introduction: "Preston is vegetarian and we make fun of him for it, he's heavily into tech and he's been coding since he was young",
+        hobbies: ["Projects","Concerts"],
+        favoriteFood: "Noodles",
+        favoriteColor: "Yellow",
+        favoriteArtist: "Keshi",
+        story: "We met through a friend, and we just became closer over tech related stuff, he also got me into hackclub and my first program Terra, which i love.",
+        memories: ["Haven", "UC Berkeley Trip"],
+        insideJokes: ["Vegan"],
+        letter: "Dear Preston, thank you for being an amazing friend, thank you for getting me into Terra or else I would have been a lazy bum all year."
     }
 ];
 
@@ -86,6 +86,21 @@ const friendNickname = document.getElementById("friendNickname");
 const friendPhoto = document.getElementById("friendPhoto");
 const friendIntroduction = document.getElementById("friendIntroduction");
 const friendHobbies = document.getElementById("friendHobbies");
+
+//select favirute tghungs
+const favoriteFood = document.getElementById("favoriteFood");
+const favoriteColor = document.getElementById("favoriteColor");
+const favoriteArtist = document.getElementById("favoriteArtist");
+
+//select story and letter
+const friendStory = document.getElementById("friendStory");
+const friendLetter = document.getElementById("friendLetter");
+
+//memory gall
+const memoryGallery = document.getElementById("memoryGallery");
+
+//jokes
+const jokesContainer = document.getElementById("jokesContainer");
 
 //keep track of current friend /page
 let currentFriend = 0;
@@ -128,6 +143,44 @@ function showPage(){
     nextButton.disabled = currentPage === pages.length - 1;
 };
 
+//show memories
+function showMemories(friend) {
+    memoryGallery.innerHTML = "";
+    friend.memories.forEach(function(memory) {
+        const card = document.createElement("div");
+        card.classList.add("memoryCard");
+
+        const photo = document.createElement("div");
+        photo.classList.add("memoryPhoto");
+        photo.style.backgroundColor = friend.color;
+
+        const caption = document.createElement("p");
+        caption.textContent = memory;
+
+        card.appendChild(photo);
+        card.appendChild(caption);
+
+        memoryGallery.appendChild(card);
+    });
+}
+
+//showjokes
+function showJokes(friend){
+    jokesContainer.innerHTML = "";
+
+    friend.insideJokes.forEach(function(joke) {
+        if(joke.trim() === "") {
+            return;
+        }
+
+        const note = document.createElement("div");
+        note.classList.add("stickyNote");
+        note.textContent = joke;
+
+        jokesContainer.appendChild(note);
+    });
+}
+
 //detect clicks
 polaroids.forEach(function(polaroid) {
     polaroid.addEventListener("click", function() {
@@ -142,6 +195,23 @@ polaroids.forEach(function(polaroid) {
         friendNickname.textContent = friend.nickname;
         friendIntroduction.textContent = friend.introduction;
         friendHobbies.textContent = friend.hobbies.join(", ");
+
+        //display favorite things
+        favoriteFood.textContent = friend.favoriteFood;
+        favoriteColor.textContent = friend.favoriteColor;
+        favoriteArtist.textContent = friend.favoriteArtist;
+
+        //display story/etter
+        friendStory.textContent = friend.story;
+        friendLetter.textContent = friend.letter;
+
+        showMemories(friend);
+
+        showJokes(friend);
+
+        console.log(friend.favoriteFood);
+        console.log(friend.favoriteColor);
+        console.log(friend.favoriteArtist);
 
         //change placeholder photo color
         friendPhoto.style.backgroundColor = friend.color;
