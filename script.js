@@ -12,12 +12,12 @@ const friends = [
         story: "We met in middle school through a dance club but we started becoming really good friend's towards the start end of my freshmen year in highschool",
         memories: ["My favorite memory"],
         insideJokes: [""],
-        letter: "Dear Miah, I can't tell you yet..."
+        letter: "Dear Miah, you're my favorite friend and someone I trust the most, I love hanging out with you and you have such a peaceful and quiet energy which I love about you."
     },
     {
         name: "Andrew Vang",
         nickname: "Andrew",
-        color: "#b6c8a5",
+        color: "#d99b96",
         introduction: "Andrew is someone who is very social, weird, and uncensored, he is literally like a monkey.",
         hobbies: ["Biking", "Gaming"],
         favoriteFood: "Hmong Food",
@@ -31,7 +31,7 @@ const friends = [
     {
         name: "Wynn Hoang",
         nickname: "Wynn",
-        color: "#e6b4ba",
+        color: "#c5c7ca",
         introduction: "Wynn is someone who gets easily pissed, but when he isn't, he's fun to hangout with and talk to.",
         hobbies: ["Biking","Eating","Fashion"],
         favoriteFood: "Viet Food",
@@ -45,7 +45,7 @@ const friends = [
     {
         name: "Abby Ta-Saevang",
         nickname: "Abby",
-        color: "#d0b9df",
+        color: "#f2c6d4",
         introduction: "Abby is really short, she likes to eat and socialize. She also likes to chud at home and be lazy",
         hobbies: ["Eating","Talking","Hangouts"],
         favoriteFood: "Viet/Chinese Food",
@@ -102,6 +102,10 @@ const memoryGallery = document.getElementById("memoryGallery");
 //jokes
 const jokesContainer = document.getElementById("jokesContainer");
 
+//envelopes
+const envelope = document.getElementById("envelope");
+const letterHint = document.getElementById("letterHint");
+
 //keep track of current friend /page
 let currentFriend = 0;
 let currentPage = 0;
@@ -121,10 +125,11 @@ const prevButton = document.getElementById("prevButton");
 const nextButton = document.getElementById("nextButton");
 const pageCounter = document.getElementById("pageCounter");
 
-function showPage(){
+function showPage(direction = ""){
     //hide all pages
     pages.forEach(function(page) {
         page.style.display = "none";
+        page.classList.remove("flipNext", "flipPrevious");
     });
 
     //display current page 
@@ -133,6 +138,13 @@ function showPage(){
     }
     else {
         pages[currentPage].style.display = "block";
+    }
+
+    if(direction === "next") {
+        pages[currentPage].classList.add("flipNext");
+    }
+    else if(direction === "previous") {
+        pages[currentPage].classList.add("flipPrevious");
     }
 
     //update page counter
@@ -183,10 +195,13 @@ function showJokes(friend){
 
 //detect clicks
 polaroids.forEach(function(polaroid) {
-    polaroid.addEventListener("click", function() {
-        const friendIndex = Number(polaroid.dataset.friend);
-        const friend = friends[friendIndex];
+    const friendIndex = Number(polaroid.dataset.friend);
+    const friend = friends[friendIndex];
 
+    polaroid.querySelector("h2").textContent = friend.name;
+    polaroid.querySelector(".photo").style.backgroundColor = friend.color;
+    polaroid.addEventListener("click", function() {
+        
         currentFriend = friendIndex;
         currentPage = 0;
 
@@ -209,12 +224,16 @@ polaroids.forEach(function(polaroid) {
 
         showJokes(friend);
 
+        envelope.classList.remove("open");
+        letterHint.textContent = "Click the envelope to open it!"
+
         console.log(friend.favoriteFood);
         console.log(friend.favoriteColor);
         console.log(friend.favoriteArtist);
 
         //change placeholder photo color
         friendPhoto.style.backgroundColor = friend.color;
+        document.documentElement.style.setProperty("--themeColor", friend.color);
 
         //switch pages
         homepage.style.display = "none";
@@ -227,13 +246,15 @@ polaroids.forEach(function(polaroid) {
 backButton.addEventListener("click", function() {
     friendPage.style.display = "none";
     homepage.style.display = "block";
+
+    document.documentElement.style.setProperty("--themeColor", "#fdf5e3");
 });
 
 //next page
 nextButton.addEventListener("click", function(){
     if(currentPage < pages.length - 1){
         currentPage++;
-        showPage();
+        showPage("next");
     }
 });
 
@@ -241,6 +262,18 @@ nextButton.addEventListener("click", function(){
 prevButton.addEventListener("click", function(){
     if(currentPage > 0){
         currentPage--;
-        showPage();
+        showPage("previous");
     }
 });
+
+//envelope func
+envelope.addEventListener("click", function() {
+    envelope.classList.toggle("open");
+
+    if(envelope.classList.contains("open")) {
+        letterHint.textContent = "Click to close the letter!";
+    }
+    else {
+        letterHint.textContent = "Click the envelope to open it!"
+    }
+})

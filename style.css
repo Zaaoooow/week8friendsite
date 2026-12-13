@@ -1,3 +1,8 @@
+:root {
+    --themeColor: #fdf5e3;
+    --buttonColor: color-mix(in srgb, var(--themeColor) 40%, white);
+    --buttonHover: color-mix(in srgb, var(--themeColor) 80%, white);
+}
 * {
     box-sizing: border-box;
 }
@@ -20,7 +25,8 @@ body {
     min-height: 600px;
     padding: 30px;
 
-    background-color: #fdf5e3;
+    background-color: var(--themeColor);
+    transition: background-color 0.4s ease;
     border-radius: 8px 18px 18px 8px;
 
     box-shadow: 8px 8px 0px #ad7961, 12px 15px 25px #00000040;
@@ -63,7 +69,8 @@ h1 {
 
 #backButton {
     padding: 10px 20px;
-    background: #fff8e8;
+    background: var(--buttonColor);
+    transition: background 0.25s ease;
     border: 1px solid  #bca58e;
     border-radius: 5px;
 
@@ -74,7 +81,7 @@ h1 {
 }
 
 #backButton:hover {
-    background: #ead9bd;
+    background: var(--buttonHover);
 }
 
 /*polaroaroid styling */
@@ -127,27 +134,6 @@ h1 {
     transform: rotate(6deg);
 }
 
-/*polaroid colors fro each */
-.polaroid:nth-child(1) .photo {
-    background: #b3cadf;
-}
-
-.polaroid:nth-child(2) .photo {
-    background: #b6c8a5;
-}
-
-.polaroid:nth-child(3) .photo {
-    background: #e6b4ba;
-}
-
-.polaroid:nth-child(4) .photo {
-    background: #d0b9df;
-}
-
-.polaroid:nth-child(5) .photo{
-    background: #ecd29a;
-}
-
 /* hover aniamtion */
 .polaroid:hover {
     transform: rotate(0deg) scale(1.1);
@@ -171,6 +157,7 @@ h1 {
 
 #friendPage {
     display: none;
+    perspective: 1500px;
 }
 
 /* individiual scrapbook pages */
@@ -218,7 +205,9 @@ h1 {
 
 .pageNavigation button {
     padding: 10px 20px;
-    background: #fff8e8;
+    background: var(--buttonColor);
+    transition: background 0.25s ease;
+
     border: 1px solid #bca58e;
     border-radius: 5px;
 
@@ -231,7 +220,7 @@ h1 {
 }
 
 .pageNavigation button:hover {
-    background: #ead9bd;
+    background: var(--buttonHover);
 }
 
 #pageCounter {
@@ -246,7 +235,7 @@ h1 {
 }
 
 .pageNavigation button:disabled:hover {
-    background: #fff8e8;
+    background: var(--buttonColor);
 }
 
 /*memory gall*/
@@ -306,7 +295,7 @@ h1 {
     align-items: center;
 
     transform: rotate(-5deg);
-    transition: transform 025s ease;
+    transition: transform 0.25s ease;
 }
 
 .stickyNote:nth-child(even) {
@@ -316,4 +305,155 @@ h1 {
 
 .stickyNote:hover {
     transform: rotate(0deg) scale(1.1);
+}
+
+/* envelope */
+
+#envelope {
+    position: relative;
+    width: 320px;
+    height: 190px;
+    margin: 40px auto 20px;
+    cursor: pointer;
+
+    transition: transform 0.5s ease;
+}
+
+.envelopeBack {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #d9b88e;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.letterPaper {
+    position: absolute;
+    width: 90%;
+    height: 170px;
+    left: 5%;
+    bottom: 5px;
+    padding: 15px;
+
+    background-color: #fffdf4;
+    box-shadow: 0 2px 5px #00000020;
+
+    font-family: "Caveat", cursive;
+    font-size: 20px;
+    overflow-y: auto;
+
+    z-index: 2;
+    transition: transform 0.6s ease;
+}
+
+.envelopeFront {
+    position:absolute;
+    width: 100%;
+    height: 100%;
+    background: #f0d7b5;
+
+    clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+
+    z-index: 3;
+}
+
+.envelopeFlap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #e2c29b;
+
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+
+    transform-origin: top;
+    transition: transform 0.5s ease;
+
+    z-index: 4;
+}
+
+.envelopeSeal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    
+    width: 35px;
+    height: 35px;
+    background: #b96761;
+    color: white;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+#letterHint {
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    color: #77564a;
+
+    transition: transform 0.5s ease;
+}
+
+/*enveloep aniamtino*/
+#envelope.open {
+    transform: translateY(100px);
+}
+
+#envelope.open .envelopeFlap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+#envelope.open .letterPaper {
+    transform: translateY(-145px);
+    z-index: 4;
+    transition-delay: 0.4s;
+}
+
+#envelope.open .envelopeSeal {
+    opacity: 0;
+}
+
+#envelope.open + #letterHint {
+    transform: translateY(100px);
+}
+
+/* page turning animations using perspective (: */
+@keyframes flipNext {
+    from {
+        transform: rotateY(-90deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes flipPrevious {
+    from {
+        transform: rotateY(90deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+.flipNext {
+    transform-origin: left center;
+    animation: flipNext 0.5s ease;
+}
+
+.flipPrevious {
+    transform-origin: right center;
+    animation: flipPrevious 0.5s ease;
 }
