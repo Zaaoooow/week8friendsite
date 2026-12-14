@@ -40,6 +40,8 @@ body {
 
     position: relative;
     padding-left: 50px;
+
+    perspective: 1800px;
 }
 
 h1 {
@@ -972,9 +974,11 @@ button:focus-visible {
     animation: scrapbookOpen 0.4s ease;
 }
 
-button {
+#backButton,
+.pageNavigation button,
+#closeMemory {
     transition: transform 0.15s ease,
-                background 0.25s ease;
+    background 0.25s ease;
 }
 
 button:active:not(:disabled) {
@@ -1001,4 +1005,121 @@ button:active:not(:disabled) {
 }
 #expandedPhoto {
     background-size: contain;
+}
+
+.emptyMessage {
+    font-family: "Caveat", cursive;
+    font-size: 28px;
+    color: #77564a;
+    opacity: 0.7;
+    margin: 40px auto;
+}
+
+/* book cover */
+
+#bookCover {
+    position: absolute;
+    inset: 0;
+    background-color: #d8bc96;
+    border-radius: 8px 18px 18px 8px;
+    padding: 30px 30px 30px 50px;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-origin: left center;
+}
+
+.coverBorder {
+    width: 100%;
+    min-height: 500px;
+    border: 2px dashed #98745e;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.coverSubtitle {
+    font-family: "Caveat", cursive;
+    font-size: 28px;
+    color: #77564a;
+}
+
+#bookCover h1 {
+    font-size: 80px;
+}
+
+.coverDecoration {
+    font-size: 65px;
+    color: #b96761;
+    margin: 15px;
+}
+
+.coverBorder p {
+    font-family: "Caveat", cursive;
+    font-size: 28px;
+    color: #77564a;
+}
+
+#openBookButton {
+    padding: 12px 30px;
+    background-color: #fff5df;
+    border: 1px solid #98745e;
+    border-radius: 6px;
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    color: #77564a;
+    cursor: pointer;
+    transition: transform 0.25s ease,
+                background-color 0.25s ease;
+}
+
+#openBookButton:hover {
+    transform: scale(1.05);
+    background-color: #ffffff;
+}
+
+@keyframes openCover {
+    from {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    to {
+        transform: rotateY(-180deg);
+        opacity: 0;
+    }
+}
+
+#bookCover.opening {
+    animation: openCover 1.2s ease-in-out forwards;
+    pointer-events: none;
+}
+
+#bookCover.closing {
+    animation: openCover 1.2s ease-in-out reverse forwards;
+    pointer-events: none;
+}
+
+#closeBookButton {
+    position: absolute;
+    top: 20px;
+    right:  20px;
+
+    padding: 8px 15px;
+    background-color: var(--buttonColor);
+    border: 1px solid #bca58e;
+    border-radius: 5px;
+    
+    font-family: "Caveat", cursive;
+    font-size: 20px;
+    color: #77564a;
+
+    cursor: pointer;
+    transition: background-color 0.25s ease;
 }

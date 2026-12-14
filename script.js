@@ -142,6 +142,11 @@ const homepage = document.getElementById("homepage");
 const friendPage = document.getElementById("friendPage");
 const backButton = document.getElementById("backButton");
 
+//selece cover elemtents
+const bookCover = document.getElementById("bookCover");
+const openBookButton = document.getElementById("openBookButton");
+homepage.inert = true;
+
 //select friend information elements
 const friendName = document.getElementById("friendName");
 const friendNickname = document.getElementById("friendNickname");
@@ -200,6 +205,19 @@ const prevButton = document.getElementById("prevButton");
 const nextButton = document.getElementById("nextButton");
 const pageCounter = document.getElementById("pageCounter");
 
+function makeKeyboardClickable(element) {
+    element.tabIndex = 0;
+    element.setAttribute("role", "button");
+
+    element.addEventListener("keydown", function(event) {
+        if(event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            element.click();
+        }
+    });
+}
+
+//showpage
 function showPage(direction = ""){
     //hide all pages
     pages.forEach(function(page) {
@@ -222,6 +240,8 @@ function showPage(direction = ""){
         pages[currentPage].classList.add("flipPrevious");
     }
 
+    pages[currentPage].scrollTop = 0;
+
     //update page counter
     pageCounter.textContent = (currentPage + 1) + " / " + pages.length;
 
@@ -233,19 +253,15 @@ function showPage(direction = ""){
 //show memories
 function showMemories(friend) {
     memoryGallery.innerHTML = "";
+    if(friend.memories.length === 0){
+        memoryGallery.innerHTML  = '<p class="emptyMessage">More memories to come!</p>';
+        return;
+    }
     friend.memories.forEach(function(memory) {
         const card = document.createElement("div");
         card.classList.add("memoryCard");
 
-        card.tabIndex = 0;
-        card.setAttribute("role", "button");
-
-        card.addEventListener("keydown", function(event) {
-            if(event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                card.click();
-            }
-        });
+        makeKeyboardClickable(card);
 
         const photo = document.createElement("div");
         photo.classList.add("memoryPhoto");
@@ -267,6 +283,7 @@ function showMemories(friend) {
             expandedCaption.textContent = memory.caption;
 
             memoryOverlay.style.display = "flex";
+            friendPage.inert = true;
             closeMemory.focus();
         });
     });
@@ -275,6 +292,11 @@ function showMemories(friend) {
 //showjokes
 function showJokes(friend){
     jokesContainer.innerHTML = "";
+
+    if(!friend.insideJokes.some(joke => joke.trim() !== "")) {
+        jokesContainer.innerHTML = '<p class="emptyMessage">More inside jokes to come!</p>';
+        return;
+    }
 
     friend.insideJokes.forEach(function(joke) {
         if(joke.trim() === "") {
@@ -294,15 +316,7 @@ polaroids.forEach(function(polaroid) {
     const friendIndex = Number(polaroid.dataset.friend);
     const friend = friends[friendIndex];
 
-    polaroid.tabIndex = 0;
-    polaroid.setAttribute("role", "button");
-
-    polaroid.addEventListener("keydown", function(event) {
-        if(event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            polaroid.click();
-        }
-    });
+    makeKeyboardClickable(polaroid);
 
     polaroid.querySelector("h2").textContent = friend.name;
     polaroid.querySelector(".photo").style.backgroundColor = friend.color;
@@ -353,6 +367,7 @@ polaroids.forEach(function(polaroid) {
         showJokes(friend);
 
         envelope.classList.remove("open");
+        envelope.setAttribute("aria-expanded", "false");
         letterHint.textContent = "Click the envelope to open it!"
 
         //change placeholder photo color
@@ -394,19 +409,16 @@ prevButton.addEventListener("click", function(){
     }
 });
 
-envelope.tabIndex = 0;
-envelope.setAttribute("role", "button");
+makeKeyboardClickable(envelope);
 
-envelope.addEventListener("keydown", function(event) {
-    if(event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        envelope.click();
-    }
-})
+envelope.setAttribute("aria-expanded", "false");
+envelope.setAttribute("aria-label", "Personal letter");
 
 //envelope func
 envelope.addEventListener("click", function() {
     envelope.classList.toggle("open");
+
+    envelope.setAttribute("aria-expanded", envelope.classList.contains("open"));
 
     if(envelope.classList.contains("open")) {
         letterHint.textContent = "Click to close the letter!";
@@ -419,6 +431,7 @@ envelope.addEventListener("click", function() {
 //mclose memory
 function hideMemory(){
     memoryOverlay.style.display = "none";
+    friendPage.inert = false;
     if(selectedMemory !== null) {
         selectedMemory.focus();
     }
@@ -461,5 +474,18 @@ document.addEventListener("keydown", function(event) {
     if(event.key === "ArrowLeft") {
         event.preventDefault();
         prevButton.click();
+    }
+});
+
+openBookButton.addEventListener("click", function() {
+    bookCover.classList.add("opening");
+    openBookButton.disabled = true;
+});
+
+bookCover.addEventListener("animationend", function(event) {
+    if(event.animationName === "openCover") {
+        bookCover.style.display = "none";
+        homepage.inert = false;
+        polaroids[0].focus();
     }
 });
