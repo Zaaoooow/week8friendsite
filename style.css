@@ -17,6 +17,8 @@ body {
     align-items: center;
     
     font-family: "Nunito", sans-serif;
+
+    overflow-x: hidden;
 }
 
 /* scrapbook styling */
@@ -1122,4 +1124,108 @@ button:active:not(:disabled) {
 
     cursor: pointer;
     transition: background-color 0.25s ease;
+}
+
+@media (max-width: 768px) {
+    #bookCover {
+        padding: 20px 20px 20px 35px;
+    }
+    .coverBorder {
+        min-height: 400px;
+        padding: 15px;
+    }
+    #bookCover h1 {
+        font-size: 48px;
+    }
+    .coverBorder p {
+        font-size: 22px;
+    }
+    .coverDecoration {
+        font-size: 45px;
+    }
+    #openBookButton {
+        font-size: 22px;
+        padding: 10px 20px;
+    }
+    #closeBookButton {
+        position: static;
+        margin-bottom: 10px;
+        font-size: 18px;
+    }
+}
+
+#closeBookButton:hover {
+    background-color: var(--buttonHover);
+}
+
+#contentsButton {
+    padding: 10px 20px;
+    background: var(--buttonColor);
+    border: 1px solid #bca58e;
+    border-radius: 5px;
+
+    font-family: "Caveat", cursive;
+    font-size: 22px;
+    color: #77564a;
+
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+#contentsButton:hover {
+    background: var(--buttonHover);
+}
+
+#tableOfContents {
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto;
+    padding: 20px;
+    
+    background: #fffdf4;
+    border: 1px dashed #bca58e;
+    border-radius: 5px;
+    box-shadow: 3px 5px 8px #00000020;
+
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    z-index: 20;
+}
+
+#contentsList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contentsItem {
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed #bca58e;
+
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    color: #77564a;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.contentsItem:hover {
+    background: var(--buttonHover);
+}
+
+.contentsItem.active {
+    background: var(--buttonHover);
+    font-weight: bold;
+    border-left: 4px solid #77564a;
+    border-radius: 4px;
+}
+
+#friendPage {
+    position: relative;
 }

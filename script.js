@@ -145,6 +145,7 @@ const backButton = document.getElementById("backButton");
 //selece cover elemtents
 const bookCover = document.getElementById("bookCover");
 const openBookButton = document.getElementById("openBookButton");
+const closeBookButton = document.getElementById("closeBookButton");
 homepage.inert = true;
 
 //select friend information elements
@@ -200,10 +201,23 @@ const pages = [
     document.getElementById("letterPage")
 ];
 
+const pageNames = [
+    "About Them",
+    "Favorite Things",
+    "Our Story",
+    "Our Memories",
+    "Inside Jokes",
+    "Personal Letter"
+];
+
 //navingate eleemtns
 const prevButton = document.getElementById("prevButton");
 const nextButton = document.getElementById("nextButton");
 const pageCounter = document.getElementById("pageCounter");
+
+const contentsButton = document.getElementById("contentsButton");
+const tableOfContents = document.getElementById("tableOfContents");
+const contentsList = document.getElementById("contentsList");
 
 function makeKeyboardClickable(element) {
     element.tabIndex = 0;
@@ -248,6 +262,11 @@ function showPage(direction = ""){
     //disable buttons at the ends
     prevButton.disabled = currentPage === 0;
     nextButton.disabled = currentPage === pages.length - 1;
+
+    const contentsItem = document.querySelectorAll(".contentsItem");
+    contentsItem.forEach(function(item, index) {
+        item.classList.toggle("active", index === currentPage);
+    });
 };
 
 //show memories
@@ -386,6 +405,7 @@ polaroids.forEach(function(polaroid) {
 
 //return to homepage
 backButton.addEventListener("click", function() {
+    tableOfContents.style.display = "none";
     friendPage.style.display = "none";
     homepage.style.display = "block";
 
@@ -483,9 +503,60 @@ openBookButton.addEventListener("click", function() {
 });
 
 bookCover.addEventListener("animationend", function(event) {
-    if(event.animationName === "openCover") {
+    if(event.animationName !== "openCover"){
+        return;
+    }
+    if(bookCover.classList.contains("opening")) {
         bookCover.style.display = "none";
-        homepage.inert = false;
+        bookCover.classList.remove("opening");
+
+        homepage.inert =  false;
         polaroids[0].focus();
+    }
+    else if(bookCover.classList.contains("closing")) {
+        bookCover.classList.remove("closing");
+        openBookButton.disabled = false;
+        openBookButton.focus();
+    }
+});
+
+closeBookButton.addEventListener("click", function() {
+    homepage.inert = true;
+
+    bookCover.classList.remove("opening");
+    bookCover.style.display = "flex";
+    bookCover.classList.add("closing");
+});
+
+openBookButton.focus();
+
+pageNames.forEach(function(name, index) {
+    const button = document.createElement("button");
+
+    button.classList.add("contentsItem");
+    button.textContent = (index + 1) + ". " + name;
+
+    contentsList.appendChild(button);
+
+    button.addEventListener("click", function() {
+        if(index > currentPage) {
+            currentPage = index;
+            showPage("next");
+        }
+        else if(index < currentPage) {
+            currentPage = index;
+            showPage("previous");
+        }
+        tableOfContents.style.display = "none";
+        contentsButton.focus();
+    });
+});
+
+contentsButton.addEventListener("click", function(){
+    if(tableOfContents.style.display === "block") {
+        tableOfContents.style.display = "none";
+    }
+    else {
+        tableOfContents.style.display = "block";
     }
 });
