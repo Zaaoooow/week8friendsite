@@ -219,6 +219,8 @@ const contentsButton = document.getElementById("contentsButton");
 const tableOfContents = document.getElementById("tableOfContents");
 const contentsList = document.getElementById("contentsList");
 
+const pageTabs = document.getElementById("pageTabs");
+
 function makeKeyboardClickable(element) {
     element.tabIndex = 0;
     element.setAttribute("role", "button");
@@ -229,6 +231,24 @@ function makeKeyboardClickable(element) {
             element.click();
         }
     });
+}
+
+function loadImage(element, path) {
+    const image = new Image();
+
+    element.dataset.imagePath = path;
+    element.style.backgroundImage = "none";
+
+    image.onload = function(){
+        if(element.dataset.imagePath === path) {
+            element.style.backgroundImage = `url("${path}")`; 
+        }
+    };
+    image.src = path;
+}
+
+function saveProgress(){
+    localStorage.setItem("friendPage_" + currentFriend, currentPage);
 }
 
 //showpage
@@ -267,7 +287,24 @@ function showPage(direction = ""){
     contentsItem.forEach(function(item, index) {
         item.classList.toggle("active", index === currentPage);
     });
+
+    const tabs = document.querySelectorAll(".pageTab");
+    tabs.forEach(function(tab, index) {
+        tab.classList.toggle("active", index === currentPage);
+    });
+
+    saveProgress();
 };
+
+function loadProgress() {
+    const savedPage = localStorage.getItem("friendPage_" + currentFriend);
+    const page = Number(savedPage);
+    if(Number.isInteger(page) && page >= 0 && page < pages.length) {
+        return page;
+    }
+
+    return 0;
+}
 
 //show memories
 function showMemories(friend) {
@@ -285,7 +322,7 @@ function showMemories(friend) {
         const photo = document.createElement("div");
         photo.classList.add("memoryPhoto");
         photo.style.backgroundColor = friend.color;
-        photo.style.backgroundImage = `url("${memory.image}")`;
+        loadImage(photo, memory.image)
 
         const caption = document.createElement("p");
         caption.textContent = memory.caption;
@@ -298,7 +335,7 @@ function showMemories(friend) {
         card.addEventListener("click", function() {
             selectedMemory = card;
             expandedPhoto.style.backgroundColor = friend.color;
-            expandedPhoto.style.backgroundImage = `url("${memory.image}")`;
+            loadImage(expandedPhoto, memory.image)
             expandedCaption.textContent = memory.caption;
 
             memoryOverlay.style.display = "flex";
@@ -339,11 +376,11 @@ polaroids.forEach(function(polaroid) {
 
     polaroid.querySelector("h2").textContent = friend.name;
     polaroid.querySelector(".photo").style.backgroundColor = friend.color;
-    polaroid.querySelector(".photo").style.backgroundImage =  `url("${friend.portrait}")`;
+    loadImage(polaroid.querySelector(".photo"), friend.portrait);
     polaroid.addEventListener("click", function() {
         
         currentFriend = friendIndex;
-        currentPage = 0;
+        currentPage = loadProgress();
 
         //display friend info
         friendName.textContent = friend.name;
@@ -370,9 +407,9 @@ polaroids.forEach(function(polaroid) {
             friendDecorations.appendChild(symbol);
         });
         //display favorite things
-        favoriteImages[0].style.backgroundImage = `url("${friend.foodImage}")`;
+        loadImage(favoriteImages[0], friend.foodImage);
         favoriteImages[1].style.backgroundColor = friend.colorHex;
-        favoriteImages[2].style.backgroundImage = `url("${friend.artistImage}")`;
+        loadImage(favoriteImages[2], friend.artistImage);
         favoriteFood.textContent = friend.favoriteFood;
         favoriteColor.textContent = friend.favoriteColor;
         favoriteArtist.textContent = friend.favoriteArtist;
@@ -391,7 +428,7 @@ polaroids.forEach(function(polaroid) {
 
         //change placeholder photo color
         friendPhoto.style.backgroundColor = friend.color;
-        friendPhoto.style.backgroundImage =  `url("${friend.portrait}") `;
+        loadImage(friendPhoto, friend.portrait);
         document.documentElement.style.setProperty("--themeColor", friend.color);
 
         //switch pages
@@ -559,4 +596,24 @@ contentsButton.addEventListener("click", function(){
     else {
         tableOfContents.style.display = "block";
     }
+});
+
+pageNames.forEach(function(name, index) {
+    const tab = document.createElement("button");
+
+    tab.classList.add("pageTab");
+    tab.textContent = index + 1;
+    tab.title = name;
+
+    pageTabs.appendChild(tab);
+    tab.addEventListener("click", function() {
+        if(index > currentPage) {
+            currentPage = index;
+            showPage("next");
+        }
+        else if(index < currentPage){
+            currentPage = index;
+            showPage("previous");
+        }
+    });
 });
