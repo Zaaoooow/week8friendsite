@@ -1,5 +1,8 @@
 Name Friend Site
 
+the website: https://week8friendsite.vercel.app/ 
+
+
 A website about my favorite people, who they are, their favorite things, and my favorite memories with them, not fully finished but i will add on more next week.
 
 Why: I wanted to make something and express my thoughts about ym favortie friends because they mean alot to me and have made a big impact in my life.
