@@ -1,4 +1,4 @@
-Name; FriendSite
+Name Friend Site
 
 A website about my favorite people, who they are, their favorite things, and my favorite memories with them, not fully finished but i will add on more next week.
 
